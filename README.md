@@ -1,98 +1,79 @@
-# 📈 Praktikum 6: Real-Time Analytics & Visualisasi Data Skala Besar
-> Smart City: Mobilitas & Traffic (Decision-Oriented Dashboard)
+# 🤖 Praktikum 7: Machine Learning untuk Prediksi Traffic
+> Smart City AI - Adaptive Traffic Control System
 
 ---
 
 ## 📌 Gambaran Proyek
-Repositori ini merupakan hasil pengerjaan **Praktikum 6** untuk mata kuliah **Big Data Technology**. Melanjutkan fondasi dari praktikum sebelumnya, proyek ini berfokus pada **Visualisasi Data Skala Besar (Large-Scale Streaming Visualization)**. 
+Repositori ini berisi implementasi **Praktikum 7** untuk mata kuliah **Big Data Technology**. Proyek ini mendemonstrasikan penggunaan **Machine Learning** untuk melakukan prediksi volume *traffic* (lalu lintas) dalam konteks **Smart City** 
 
-Dengan mengambil *use case* **Smart City** (Monitoring kemacetan *real-time*, deteksi lonjakan *traffic*, dan analisis distribusi kendaraan) , sistem dioptimasi menggunakan teknik:
-- **Window Aggregation:** Menyederhanakan data dengan agregasi waktu (per menit) agar visualisasi tetap ringan.
-- **Data Downsampling:** Mengambil *subset* data terbaru agar proses *rendering* tidak *overload* .
-- **Incremental Visualization:** Memperbarui data secara dinamis tanpa *lag* .
+Sistem ini mensimulasikan bagaimana data historis dapat diproses menjadi model kecerdasan buatan untuk mendukung *Adaptive Traffic Control System* dan *Smart Routing* secara *real-time*
 
 ---
 
 ## 🛠️ Technology Stack
-Teknologi yang digunakan mencerminkan arsitektur data *streaming* di industri:
-
-- ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) **Python 3.10+** Bahasa utama untuk *generator* data, *analytics layer*, dan visualisasi *dashboard*.
-- ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=flat&logo=Apache%20Spark&logoColor=white) **PySpark (Structured Streaming)** *Engine* utama untuk memproses aliran data secara *real-time*.
-- ![Parquet](https://img.shields.io/badge/Parquet-000000?style=flat&logo=apache&logoColor=white) **Apache Parquet** Format penyimpanan kolumnar (*Data Lake*) untuk efisiensi analitik cepat.
-- ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white) **Pandas** *Library* untuk pemrosesan *Window Aggregation* (Resampling) dan perhitungan metrik.
-- ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white) **Streamlit** *Framework* untuk membangun *dashboard* analitik *real-time* yang interaktif.
-- ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black) **WSL (Ubuntu)** *Environment* pengembangan berbasis Linux untuk performa Big Data yang stabil.
+- ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) **Python 3.10+** (Data Processing & Machine Learning)
+- ![Scikit-Learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=flat&logo=scikit-learn&logoColor=white) **Scikit-Learn** (Random Forest Regressor untuk Prediksi)
+- ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white) **Pandas** (Feature Engineering & Time-Series Data Cleaning)
+- ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white) **Streamlit** (Modern UI Interactive Dashboard)
 
 ---
 
 ## 📁 Struktur Direktori
-Struktur *pipeline* dipisahkan secara modular berdasarkan domain untuk menjaga kerapian:
 
 ```text
 bigdata-project-1/
-├── alerts/                # Sistem peringatan otomatis
-│   ├── __init__.py
-│   └── transportation_alert.py
-├── analytics/             # Layer analitik (Windowing, KPI, Pola)
-│   ├── __init__.py
-│   └── transportation_analytics.py
-├── dashboard/             # Skrip visualisasi antarmuka (Big Data Optimized)
-│   └── dashboard_transportation.py
+├── analytics/             
+│   └── traffic_ml_model_v1.py     # Script pelatihan model ML
+├── dashboard/             
+│   └── traffic_dashboard_v1.py    # UI Dashboard prediksi
 ├── data/
-│   ├── checkpoints/       # Spark streaming checkpoints
-│   └── serving/           # Serving layer (Output Parquet Data)
-│       └── transportation/
-├── scripts/               # Skrip logika utama
-│   └── transportation/
-│       ├── streaming_trip_layer.py
-│       └── trip_generator.py
-├── stream_data/           # Landing zone data mentah (JSON)
-│   └── transportation/
+│   ├── clean/                     # Data yang sudah diproses (CSV)
+│   └── raw/                       # Data mentah awal (CSV)
+├── models/                        
+│   └── traffic_model_v1.pkl       # Otak AI yang sudah dilatih (Joblib)
+├── scripts/               
+│   └── traffic_data_cleaning_v1.py # Script pembersihan data
 ├── .gitignore             
-└── README.md              # Dokumentasi proyek
+└── README.md
 ```
 
 ---
 
 ## ⚙️ Cara Menjalankan (How to Run)
 
-Pastikan Virtual Environment sudah aktif, dan posisikan terminal di dalam direktori root project (~/bigdata-project-1). Jalankan 3 komponen ini di terminal terpisah dan harus berurutan :
+Jalankan 3 komponen ini secara berurutan di terminal yang telah mengaktifkan Virtual Environment:
 
-### 1️⃣ Jalankan Trip Generator
-Ketik di Terminal 1 (Jalankan pertama agar folder terbentuk):
+### 1️⃣ Data Cleaning
+Ketik di Terminal 1:
 
 ```bash
-python scripts/transportation/trip_generator.py
+python scripts/traffic_data_cleaning_v1.py
 ```
 
 ---
 
-### 2️⃣ Jalankan Spark Streaming Engine
+### 2️⃣ Melatih Model ML
 Ketik di Terminal 2:
 ```bash
-spark-submit scripts/transportation/streaming_trip_layer.py
+python analytics/traffic_ml_model_v1.py
 ```
 
 ---
 
-### 3️⃣ Jalankan Dashboard Streamlit
+### 3️⃣ Menjalankan Dashboard
 Ketik di Terminal 3:
 
 ```bash
-streamlit run dashboard/dashboard_transportation.py
+streamlit run dashboard/traffic_dashboard_v1.py
 ```
 
 
 ---
 
-## 🎯 Tujuan Pembelajaran
-Melalui praktikum ini, mahasiswa diharapkan mampu :
-
-- Mengembangkan visualisasi real-time berbasis streaming data.
-- Mengintegrasikan pipeline: Spark Streaming, Data Lake (Parquet), Dashboard (Streamlit).
-- Membangun dashboard skala besar (large-scale visualization).
-- Mengoptimalkan visualisasi agar tetap responsif pada data besar.
-- Menghasilkan insight operasional real-time (decision-oriented).
+## 🎯 Insigh
+- Machine Learning sangat powerful untuk memprediksi traffic perkotaan .
+- Feature sederhana dari ekstraksi waktu (jam dan hari) sudah cukup kuat untuk memberikan akurasi yang baik pada model Supervised Learning.
+- Pipeline data yang baik adalah kunci keberhasilan implementasi AI dalam skala Big Data.
 
 ---
 
@@ -104,4 +85,3 @@ Dibuat untuk memenuhi tugas praktikum mata kuliah Big Data.
 ---
 
 ## ⭐ Catatan
-"Dalam Big Data, visualisasi bukan hanya menampilkan data, tetapi mengubah data menjadi keputusan secara real-time."
